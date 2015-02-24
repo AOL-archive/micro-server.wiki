@@ -70,6 +70,7 @@ Browse to : http://localhost:8080/simple/mypath/hello
 			server.start();
 
 		}
+
 @After should shut down the server
 
                 @After
@@ -158,7 +159,7 @@ Browse to http://localhost:8080/simple/active/requests to view tracked request d
 
 During early development, when can configure properties inside the Microserver annotation before migrating to a property file. We can also tell Microserver to configure a JDBC Datasource as a Spring bean. It will automatically pick up our properties. E.g.
 
-@Microserver(springClasses = { Classes. DATASOURCE_CLASSES}, properties = {
+     @Microserver(springClasses = { Classes. DATASOURCE_CLASSES}, properties = {
 		"db.connection.driver", "org.hsqldb.jdbcDriver", "db.connection.url",
 		"jdbc:hsqldb:mem:aname", "db.connection.username", "sa",
 		"db.connection.dialect", "org.hibernate.dialect.HSQLDialect",
@@ -168,12 +169,12 @@ By using **db.connection.ddl.auto**  create-drop, the in memory database (hsqldb
 
 If we'd like to configure JDBC instead we can tell Microserver to configure Spring JDBC_CLASSES.
 
-@Microserver(springClasses = { Classes. JDBC_CLASSES}, properties = {
+     @Microserver(springClasses = { Classes. JDBC_CLASSES}, properties = {
 		"db.connection.driver", "org.hsqldb.jdbcDriver", "db.connection.url",
 		"jdbc:hsqldb:mem:aname", "db.connection.username", "sa",
 		"db.connection.dialect", "org.hibernate.dialect.HSQLDialect",
 		"db.connection.ddl.auto", "create-drop" },
-entityScan = "app1.simple”)
+                entityScan = "app1.simple”)
 
 By adding an entityScan parameter, we can pick up JPA annotated beans and using them to create our database structure for us. Auto-create the DB on startup :- so add an entity and entity scan property
 
