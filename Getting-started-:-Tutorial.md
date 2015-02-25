@@ -331,6 +331,22 @@ We can inject this in to our REST end point and call it from there.
 		this.dataService = dataService;
 	}
 
+        @GET
+	@Produces("text/plain")
+	@Path("/create-entity")
+	public String createEntityHibernate(@QueryParam("name") String name,@QueryParam("value") String value) {
+		this.dataService.createEntity(name, value);
+	
+		return "ok";
+	}
+
+	@GET
+	@Produces("application/json")
+	@Path("/findAll")
+	public ImmutableList<Entity> findByName(@QueryParam("name")String name) {
+		return this.dataService.findAll(name);
+	}
+
 Start your application
 
 Browse to : http://localhost:8080/simple/mypath/create-entity?name=%22test%22&value=%221%22
