@@ -1,12 +1,12 @@
 #Getting Started 
 
-Create a Java 8 application with a package
+Create a Java 8 application with a package : app1.simple
 
     package app1.simple;
     import com.aol.micro.server.MicroServerStartup;
     import com.aol.micro.server.config.Microserver;
 
-    @Microserver
+  
     public class MicroserverApp {
 
 	public static void main(String[] args){
