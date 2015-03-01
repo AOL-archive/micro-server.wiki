@@ -14,3 +14,4 @@
 | Microservices        | multiple embeddable | can share core components (e.g. data source) |                                             |
 | Data access          | JDBC                | Generic JDBC DAO                             | Spring Data JDBC                            |
 | ORM                  | Hibernate           | Generic Hibernate DAO                        | Spring Data JPA      
+| Auto-configuration                  | Automatically configure dependencies            | Spring Boot                        | Optional Automagic configuration of dependencies     
