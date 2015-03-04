@@ -11,7 +11,7 @@ Create a Java 8 application with a package : app1.simple
 
 	public static void main(String[] args){
 		
-		new MicroServerStartup(()->"simple").run();
+		new MicroserverApp(()->"simple").run();
 	
 	}
 	
@@ -19,7 +19,7 @@ Create a Java 8 application with a package : app1.simple
 
 add the following dependencies:-
 
-        compile group: 'com.aol.advertising.microservices', name:'microserver', version:'0.45'
+        compile group: 'com.aol.advertising.microservices', name:'microserver', version:'0.5'
 	testCompile group: 'junit', name: 'junit', version:'4.10'
 	testCompile group: 'org.mockito', name: 'mockito-all', version:'1.9.5'
 	testCompile group: 'org.hamcrest', name: 'hamcrest-all', version:'1.1'
@@ -66,7 +66,7 @@ Browse to : http://localhost:8080/simple/mypath/hello
 		@Before
 		public void startServer(){
 			
-			server = new MicroServerStartup( MicroserverApp.class, ()-> "simple");
+			server = new MicroserverApp( MicroserverApp.class, ()-> "simple");
 			server.start();
 
 		}
@@ -96,7 +96,7 @@ Then test :-
 		@Before
 		public void startServer(){
 			
-			server = new MicroServerStartup( MicroserverApp.class, ()-> "simple");
+			server = new MicroserverApp( MicroserverApp.class, ()-> "simple");
 			server.start();
 
 		}
@@ -516,7 +516,7 @@ Create a file application.properties, add it to the classpath (or file system in
 
 	public static void main(String[] args){
 		
-		new MicroServerStartup(()->"simple").run();
+		new MicroserverApp(()->"simple").run();
 	
 	}
 	
