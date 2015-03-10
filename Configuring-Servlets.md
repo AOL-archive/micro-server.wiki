@@ -21,8 +21,8 @@ To configure the init parameters for the Servlet
 	}
 
 
-      @Component
-      public class AutodiscoveredServlet extends HttpServlet implements ServletConfiguration {
+     @Component
+     public class AutodiscoveredServlet extends HttpServlet implements ServletConfiguration {
 
 	@Override
 	public String[] getMapping() {
