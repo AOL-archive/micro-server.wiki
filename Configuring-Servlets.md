@@ -2,7 +2,7 @@
 
 These Servlets will be available on all Microservices sharing a core Spring context.
 
-In order to automagically add a Servlet to your Microservice, implement the interface ServletConfiguration on a Spring bean. If the bean implementing ServeltConfiguration is also a Servle only the method getMapping() need be implemented. This will be the context URL of your Servlet.
+In order to automagically add a Servlet to your Microservice, implement the interface ServletConfiguration on a Spring bean. If the bean implementing ServletConfiguration is also a Servle only the method getMapping() need be implemented. This will be the context URL of your Servlet.
 
 
          public Class<? extends Servlet> getServlet()
@@ -16,6 +16,29 @@ To change the Servlet name to something other than the Class name.
          public Map<String,String> getInitParameters()
 
 To configure the init parameters for the Servlet
+        public Map<String,String> getInitParameters(){
+		return ImmutableMap.of();
+	}
+
+
+      @Component
+      public class AutodiscoveredServlet extends HttpServlet implements ServletConfiguration {
+
+	@Override
+	public String[] getMapping() {
+		return new String[] { "/servlet" };
+	}
+
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+			throws ServletException, IOException {
+
+		resp.setContentType("text/html");
+		resp.getWriter().write("hello world");
+	}
+
+     }
+
 
 #Configuring Local Servlets
 
