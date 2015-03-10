@@ -20,9 +20,9 @@ To configure the init parameters for the Servlet
 		return ImmutableMap.of();
 	}
 
-
-     @Component
-     public class AutodiscoveredServlet extends HttpServlet implements ServletConfiguration {
+    @Component
+    public class AutodiscoveredServlet extends HttpServlet 
+                           implements ServletConfiguration {
 
 	@Override
 	public String[] getMapping() {
@@ -30,14 +30,14 @@ To configure the init parameters for the Servlet
 	}
 
 	@Override
-	protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+	protected void doGet(HttpServletRequest req, 
+                                 HttpServletResponse resp)
 			throws ServletException, IOException {
 
 		resp.setContentType("text/html");
 		resp.getWriter().write("hello world");
 	}
-
-     }
+    }
 
 
 #Configuring Local Servlets
