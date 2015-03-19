@@ -7,19 +7,19 @@ Create a Java 8 application with a package : app1.simple
     import com.aol.micro.server.config.Microserver;
 
   
-    public class MicroserverApp {
+     public class MicroserverApp {
 
-	public static void main(String[] args){
+	    public static void main(String[] args){
 		
-		new MicroserverApp(()->"simple").run();
+		    new MicroserverApp(()->"simple").run();
 	
-	}
+	    }
 	
     }
 
 add the following dependencies:-
 
-        compile group: 'com.aol.advertising.microservices', name:'microserver', version:'0.5'
+    compile group: 'com.aol.advertising.microservices', name:'microserver', version:'0.51'
 	testCompile group: 'junit', name: 'junit', version:'4.10'
 	testCompile group: 'org.mockito', name: 'mockito-all', version:'1.9.5'
 	testCompile group: 'org.hamcrest', name: 'hamcrest-all', version:'1.1'
@@ -27,11 +27,11 @@ add the following dependencies:-
 
 Run (as a standard Java application)
 
-Browse to : http://localhost:8080/simple/application.wadl
+Browse to : [http://localhost:8080/simple/application.wadl](http://localhost:8080/simple/application.wadl)
 
 Application wadl - various REST end points available
 
-e.g. http://localhost:8080/simple/active/jobs
+e.g. [http://localhost:8080/simple/active/jobs](http://localhost:8080/simple/active/jobs)
 
 Will show any active & completed scheduled jobs on your system
 	
@@ -43,15 +43,15 @@ Will show any active & completed scheduled jobs on your system
 1. Define a “hello world” end point e.g.
 
 
-		@GET
-		@Produces("text/plain")
-	        @Path("/hello")
-		public String hello(){
-			return "world";
-		}
+              @GET
+              @Produces("text/plain")
+              @Path("/hello")
+              public String hello(){
+                    return "world";
+              }
 
 Start application and browse to End point
-Browse to : http://localhost:8080/simple/mypath/hello
+Browse to : [http://localhost:8080/simple/mypath/hello](http://localhost:8080/simple/mypath/hello)
 
 
 ##Testing your End point
