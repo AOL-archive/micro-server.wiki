@@ -9,7 +9,7 @@ Microserver will include a Generic Hibernate DAO as a Spring bean, once Hibernat
 
 By using the DAOProvider bean provided by Microserver, we can create a GenericHibernateService class for any entity. 
 
-E.g. :-1: 
+E.g. :+1: 
 
 
         private final GenericHibernateService<HibernateEntity,Long> service;
