@@ -235,7 +235,7 @@ Add simple create and get Rest End points
 	@Produces("text/plain")
 	@Path("/create")
 	public String createEntity() {
-		dao.update("insert into t_jdbc VALUES (1,'hello','world',1)");
+		dao.getJdbc().update("insert into t_jdbc VALUES (1,'hello','world',1)");
 	
 		return "ok";
 	}
@@ -244,7 +244,7 @@ Add simple create and get Rest End points
 	@Produces("application/json")
 	@Path("/get")
 	public Entity get() {
-		return dao.<Entity>queryForObject("select * from t_jdbc",new BeanPropertyRowMapper(Entity.class));
+		return dao.getJdbc().<Entity>queryForObject("select * from t_jdbc",new BeanPropertyRowMapper(Entity.class));
 	}
 
 
