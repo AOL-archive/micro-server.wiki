@@ -43,3 +43,5 @@ Rest Resources can pass events onwards
 		this.enqueue("test","ping : " + next++);
 		return "ok";
 	}
+
+Every Rest call to ping will result in our Lazy infinite stream printing out the ping counter to the console.
