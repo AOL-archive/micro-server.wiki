@@ -20,6 +20,6 @@ And inside this file, add the full path to your implementation of FunctionalModu
 
 ## Example Plugins
 
-[micro-data](https://github.com/aol/micro-server/tree/master/micro-data)
-[micro-metrics](https://github.com/aol/micro-server/tree/master/micro-metrics)
-[micro-swagger](https://github.com/aol/micro-server/tree/master/micro-swagger)
+1. [micro-data](https://github.com/aol/micro-server/tree/master/micro-data)
+2. [micro-metrics](https://github.com/aol/micro-server/tree/master/micro-metrics)
+3. [micro-swagger](https://github.com/aol/micro-server/tree/master/micro-swagger)
