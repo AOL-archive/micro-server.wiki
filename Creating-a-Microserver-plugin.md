@@ -31,3 +31,5 @@ And inside this file, add the full path to your implementation of FunctionalModu
 7. [micro-grizzly](https://github.com/aol/micro-server/tree/master/micro-grizzly)
 8. [micro-jersey](https://github.com/aol/micro-server/tree/master/micro-jersey)
 9. [micro-guava](https://github.com/aol/micro-server/tree/master/micro-guava)
+10. [micro-ip-tracker](https://github.com/aol/micro-server/tree/master/micro-ip-tracker)
+11. [micro-cors](https://github.com/aol/micro-server/tree/master/micro-cors)
