@@ -1,11 +1,21 @@
 # By file & annotation
 
-Microserver allows properties to be defined in a property file (by default application.properties - but that is configurable by the user), or to be supplied explicitly via the Microserver / Microboot annotations. The purpose of the later, is primarily to provide a convenience during early development.
+Microserver allows properties to be defined either via a properties files or annotation
 
-E.g. 
+## Properties file configuration
 
-     @Microserver(springClasses = { Classes.JDBC_CLASSES,
-		Classes.SPRING_DATA_CLASSES,  Classes.ROMA_ROW_MAPPER }, entityScan = "app.jdbc.roma.spring.data.com.aol.micro.server", properties = {
+1. application.properties (name configurable via Microserver annotation)
+2. instance.properties 
+
+Conceptually the difference is to allow a one property file to act as a shared properties file, while leaving another to be used on a per instance basis. If you do not intend to share properties files among services (best practice for Production systems), then you can choose and use only one.
+
+## Annotation configuration
+
+Annotation based property configuration is primarily to provide a convenience during early development.
+
+E.g. to set the hibernate properties for a class
+
+     @Microserver( entityScan = "app.jdbc.roma.spring.data.com.aol.micro.server", properties = {
 		"db.connection.driver", "org.hsqldb.jdbcDriver", "db.connection.url",
 		"jdbc:hsqldb:mem:aname", "db.connection.username", "sa",
 		"db.connection.dialect", "org.hibernate.dialect.HSQLDialect",
@@ -19,7 +29,7 @@ The default property name is also configurable via the Microserver and Microboot
 
 Microserver uses Spring to handle Properties and thus properties are injectable into all Spring beans via the 
 
-     @Value
+      @Value
 
 annotation. Defaults can be specified using a colon
 
