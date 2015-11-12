@@ -4,8 +4,13 @@ Microserver allows properties to be defined either via a properties files or ann
 
 ## Properties file configuration
 
+Microserver will try to find three different property files on startup. They are :-
+
 1. application.properties (name configurable via Microserver annotation)
-2. instance.properties 
+2. service-type.properties (name configurable via Microserver annotation)
+3. instance.properties (name configurable via Microserver annotation)
+
+instance.properties overrides servicer-type.properties which overrides application.properties.
 
 Conceptually the difference is to allow a one property file to act as a shared properties file, while leaving another to be used on a per instance basis. If you do not intend to share properties files among services (best practice for Production systems), then you can choose and use only one.
 
