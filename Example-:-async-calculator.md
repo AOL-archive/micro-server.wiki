@@ -17,13 +17,13 @@ public class Calculator implements Reactive{
 	public static void main(String[] args){
                 //create an asynchronous Stream from data piped in across threads via a wait-free Queue
 		SequenceM<PTuple2<Integer,AsyncResponse>> stream = 
-                                                          Pipes.register("add", new Queue<>());
+                                                       Pipes.register("add", new Queue<>());
 		
 		//sum every group of entries of a set size in the Stream		
 		stream.batchBySize(numbersToSum)
 			  .map(Calculator::sum)
 			  .peek(p-> p.v2()
-			              .forEach(response->response.resume(p.v1())))
+			             .forEach(response->response.resume(p.v1())))
 			  // have the Stream start processing on another thread
 			  .hotStream(Executors.newSingleThreadExecutor()); 
 		
@@ -32,7 +32,8 @@ public class Calculator implements Reactive{
 		
 	}
 	
-	private static PTuple2<String,SequenceM<AsyncResponse>> sum(Collection<PTuple2<Integer,AsyncResponse>> toSum){
+	private static PTuple2<String,SequenceM<AsyncResponse>> sum(
+                                 Collection<PTuple2<Integer,AsyncResponse>> toSum){
 		
 		//sum the numbers in the provided collection 
 		int sum =  SequenceM.fromIterable(toSum)
@@ -49,7 +50,8 @@ public class Calculator implements Reactive{
 	
 	}
 	@GET
-	public void calc(@QueryParam(value = "num") int number, @Suspended AsyncResponse response){
+	public void calc(@QueryParam(value = "num") int number,
+                                  @Suspended AsyncResponse response){
 		
 		//push all user input into our summing Stream via a pipe
 		Pipes.get("add")
