@@ -1,11 +1,20 @@
 # Maven dependency
 
-### Microserver core 
+### Microserver Grizzly With Jackson 
 
     <dependency>
       <groupId>com.aol.microservices</groupId>
-      <artifactId>microserver-core</artifactId>
-      <version>0.57</version>
+      <artifactId>microserver-grizzly-with-jackson</artifactId>
+      <version>x.yz</version>
+    </dependency>
+
+
+### Microserver Tomcat With Jackson 
+
+    <dependency>
+      <groupId>com.aol.microservices</groupId>
+      <artifactId>microserver-tomcat-with-jackson</artifactId>
+      <version>x.yz</version>
     </dependency>
     
 ### Microserver Spring Boot 
@@ -13,7 +22,7 @@
     <dependency>
       <groupId>com.aol.microservices</groupId>
       <artifactId>microserver-boot</artifactId>
-      <version>0.57</version>
+      <version>x.yz</version>
     </dependency>
 
 
