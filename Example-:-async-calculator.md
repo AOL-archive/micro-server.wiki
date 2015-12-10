@@ -15,7 +15,7 @@ public class Calculator implements Reactive{
 
         static int numbersToSum = 2;
 	public static void main(String[] args){
-                //create an asynchronous Stream from data piped in across threads via a wait-free Queue
+		//create an asynchronous Stream from data piped in across threads via a wait-free Queue
 		SequenceM<PTuple2<Integer,AsyncResponse>> stream = 
                                                      Pipes.register("add", new Queue<>());
 		
