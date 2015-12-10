@@ -1,9 +1,9 @@
 | Feature             | Implementation             | Details                               |                                             |
 | -------------------- | ------------------- | -------------------------------------------- | ------------------------------------------- |
-| Server               | Grizzly             | NIO Webserver                                |                                             |
+| Server               | Grizzly,Tomcat             | NIO Webservers                               |                                             |
 | Dependency Injection | Spring 4.x          | Everything (nearly) as Spring bean           |                                             |
 | Rest                 | Jersey 2.x          | Jersey NIO Rest Client                       | Spring REST Template with Apache Async HTTP |
-| JSON                 | Jackson             | With Guava conversions                       | With Java 8 conversions                     |
+| JSON                 | Jackson             | Guava, Javaslang, JDK8 conversions                       | With Java 8 conversions                     |
 | Servlets             | Autodiscovery       | Autodiscovery of configuration beans         |                                             |
 | Filters              | Autodiscovery       | Autodiscovery of configuration beans         |                                             |
 | Concurrency          | SimpleReact         | Spring Scheduling                            |                                             |
