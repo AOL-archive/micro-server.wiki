@@ -1,6 +1,6 @@
 Configuring a datasource
 
-micro-jdbc provides a Datasource (HikariCP) as a Spring Bean. The following properties can be used to configure the datasource
+micro-jdbc works with Microserver datasource plugins such as micro-hikaricp or micro-dbcp. The following properties can be used to configure the datasource
 
     db.connection.username: username
     db.connection.password: password
