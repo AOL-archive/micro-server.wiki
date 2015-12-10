@@ -1,6 +1,8 @@
+# Async Calculator Microservice
+
 A short microservices that asynchronously sums user inputs and returns values to all participating users once all required numbers for the sum have been input.
 
-In the example below, 2 users participate in each sum - both will receive the answer when  the last user enters their number
+> In the example below, 2 users participate in each sum - both will receive the answer when  the last user enters their number
 
 ```java
 package async.calculator;
