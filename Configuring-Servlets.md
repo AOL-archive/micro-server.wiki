@@ -68,3 +68,23 @@ To configure module local servlets and their contexts Urls .
 ```java 
      public Class<? extends ServletConfiguration>[] getServletConfigurationClass()
 ```
+
+# Configuring Servlets in a Plugin
+
+Servlets can be configured inside a plugin both as explicitly defined Servlets, or as auto discovered Spring Beans that implement ServletConfiguration.
+
+Override the filters method to provide a lookup function for the Servlets
+
+```java 
+	public Function<ServerData,Map<String,Servlet>> servlets(){
+		return serverData -> myMapOfFilters;
+	}
+```
+
+or override springClasses and add your ServletConfiguration Spring beans there
+
+```java 
+        public Set<Class> springClasses(){
+		return new HashSet<>();
+	}
+```
