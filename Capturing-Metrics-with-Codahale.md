@@ -2,7 +2,7 @@ By default Microserver will capture Metrics using [Codahale Metrics](https://git
 
 To change the default configuration initialisation Consumer on CodahaleMetricsConfigurer to one that configures Codahale Metrics in the desired way. Default configuration is 
 
-
+```java
      (metricRegistry)-> {
 		
 		JmxReporter.forRegistry(metricRegistry) .build()
@@ -13,8 +13,8 @@ To change the default configuration initialisation Consumer on CodahaleMetricsCo
          .build()
          .start(1, TimeUnit.HOURS);
 	};
-
-
+```
 To switch off Metrics reporting entirely call 
-
+```java
       CodahaleMetricsConfigurer.switchOff()
+```
