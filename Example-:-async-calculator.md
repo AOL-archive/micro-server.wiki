@@ -16,13 +16,16 @@ public class Calculator implements Reactive{
         static int numbersToSum = 2;
 	public static void main(String[] args){
                 //create an asynchronous Stream from data piped in across threads via a wait-free Queue
-		SequenceM<PTuple2<Integer,AsyncResponse>> stream = Pipes.register("add", new Queue<>());
+		SequenceM<PTuple2<Integer,AsyncResponse>> stream = 
+                                                          Pipes.register("add", new Queue<>());
 		
 		//sum every group of entries of a set size in the Stream		
 		stream.batchBySize(numbersToSum)
 			  .map(Calculator::sum)
-			  .peek(p-> p.v2().forEach(response->response.resume(p.v1())))
-			  .hotStream(Executors.newSingleThreadExecutor()); // have the Stream start processing on another thread
+			  .peek(p-> p.v2()
+			              .forEach(response->response.resume(p.v1())))
+			  // have the Stream start processing on another thread
+			  .hotStream(Executors.newSingleThreadExecutor()); 
 		
 		//start a microservice on port 8080 with context 'calc'
 		new MicroserverApp(()->"calc").run();
