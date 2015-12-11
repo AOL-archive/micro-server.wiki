@@ -1,7 +1,7 @@
 #Getting Started 
 
 Create a Java 8 application with a package : app1.simple
-
+```java
     package app1.simple;
     import com.aol.micro.server.MicroServerStartup;
     import com.aol.micro.server.config.Microserver;
@@ -16,15 +16,15 @@ Create a Java 8 application with a package : app1.simple
 	    }
 	
     }
-
+```
 add the following dependencies:-
-
+```groovy
     compile group: 'com.aol.advertising.microservices', name:'microserver', version:'0.51'
 	testCompile group: 'junit', name: 'junit', version:'4.10'
 	testCompile group: 'org.mockito', name: 'mockito-all', version:'1.9.5'
 	testCompile group: 'org.hamcrest', name: 'hamcrest-all', version:'1.1'
 	testCompile group: 'org.hsqldb', name:'hsqldb', version:'2.0.0'
-
+```
 Run (as a standard Java application)
 
 Browse to : [http://localhost:8080/simple/application.wadl](http://localhost:8080/simple/application.wadl)
@@ -42,14 +42,14 @@ Will show any active & completed scheduled jobs on your system
 1. Specify jax-rs path (@Path(“/mypath”) )
 1. Define a “hello world” end point e.g.
 
-
+```java
               @GET
               @Produces("text/plain")
               @Path("/hello")
               public String hello(){
                     return "world";
               }
-
+```
 Start application and browse to End point
 Browse to : [http://localhost:8080/simple/mypath/hello](http://localhost:8080/simple/mypath/hello)
 
@@ -61,7 +61,7 @@ Browse to : [http://localhost:8080/simple/mypath/hello](http://localhost:8080/si
 1. Write a test  using the async NIO REST Client
 
 @Before should start the Microserver, passing in our MicroserverApp.class to configure it. It should use the start() method rather than run();
-
+```java
                 MicroServerStartup server;
 		@Before
 		public void startServer(){
@@ -78,14 +78,14 @@ Browse to : [http://localhost:8080/simple/mypath/hello](http://localhost:8080/si
 			server.stop();
 		}
 
- 
+``` 
 Create an instance of Microserver Rest Client that will accept “text/plain” responses 
-
+```java
        private final RestClient<String> rest = new RestClient(1000,1000).withAccept("text/plain");
-
+```
 Then test :-
 
-
+```java
      public class SimpleAppTest {
 
 
@@ -114,27 +114,27 @@ Then test :-
 		
       }
 
-
+```
 ##Tracking Requests
 
 Autowire in a Guava EventBus
 
-
+```java
 	private final EventBus bus;
 	
 	@Autowired
 	public MyRestEndPoint(EventBus bus ){
 		this.bus = bus;
 	}
-
+```
 We like immutability :)
 Add in an AtomicLong to generate Correlation Ids
-
+```java
         private final AtomicLong correlationProvider = new AtomicLong(0);
-
+```
 
 In the hello method post some data around the request
-	
+```java	
 	@GET
 	@Produces("text/plain")
 	@Path("/hello")
@@ -149,7 +149,7 @@ In the hello method post some data around the request
 		}
 	}
 	
-
+```
 Browse to http://localhost:8080/simple/mypath/hello to generate some requests
 Browse to http://localhost:8080/simple/active/requests to view tracked request data
 
@@ -158,26 +158,26 @@ Browse to http://localhost:8080/simple/active/requests to view tracked request d
 ##Adding a datasource
 
 During early development, when can configure properties inside the Microserver annotation before migrating to a property file. We can also tell Microserver to configure a JDBC Datasource as a Spring bean. It will automatically pick up our properties. E.g.
-
+```java
      @Microserver(springClasses = { Classes. DATASOURCE_CLASSES}, properties = {
 		"db.connection.driver", "org.hsqldb.jdbcDriver", "db.connection.url",
 		"jdbc:hsqldb:mem:aname", "db.connection.username", "sa",
 		"db.connection.dialect", "org.hibernate.dialect.HSQLDialect",
 		"db.connection.ddl.auto", "create-drop" })
-
+```
 By using **db.connection.ddl.auto**  create-drop, the in memory database (hsqldb) will auto-create the DB on startup.
 
 If we'd like to configure JDBC instead we can tell Microserver to configure Spring JDBC_CLASSES.
-
+```java
      @Microserver(springClasses = { Classes. JDBC_CLASSES}, properties = {
 		"db.connection.driver", "org.hsqldb.jdbcDriver", "db.connection.url",
 		"jdbc:hsqldb:mem:aname", "db.connection.username", "sa",
 		"db.connection.dialect", "org.hibernate.dialect.HSQLDialect",
 		"db.connection.ddl.auto", "create-drop" },
                 entityScan = "app1.simple”)
-
+```
 By adding an entityScan parameter, we can pick up JPA annotated beans and using them to create our database structure for us. Auto-create the DB on startup :- so add an entity and entity scan property
-
+```java
       @javax.persistence.Entity
       @Table(name = "t_jdbc", uniqueConstraints = @UniqueConstraint(columnNames = {
 		"name", "value" }))
@@ -215,10 +215,10 @@ By adding an entityScan parameter, we can pick up JPA annotated beans and using 
 
 	… ADD SETTERS WITH IDE (OR USE LOMBOK :)
     }
-
+```
 Inject Microserver's SQL dao into our Rest resource. This is a delegate to Spring's JDBC TEMPLATE.
 	
-        
+```java       
         private final EventBus bus;
 	private final AtomicLong correlationProvider = new AtomicLong(0);
 	private final SQL dao;
@@ -228,9 +228,9 @@ Inject Microserver's SQL dao into our Rest resource. This is a delegate to Sprin
 		this.bus = bus;
 		this.dao = dao;
 	}
-
+```
 Add simple create and get Rest End points
-
+```java
         @GET
 	@Produces("text/plain")
 	@Path("/create")
@@ -247,7 +247,7 @@ Add simple create and get Rest End points
 		return dao.getJdbc().<Entity>queryForObject("select * from t_jdbc",new BeanPropertyRowMapper(Entity.class));
 	}
 
-
+```
 Start your app.
 
 Browse to : http://localhost:8080/simple/mypath/create
@@ -260,7 +260,7 @@ Response should be :
 ##Configuring Hibernate
 
 Tell Microserver to configure Spring to use Hibernate, by adding HIBERNATE_CLASSES to springClasses.
-
+```java
 @Microserver(springClasses = {  Classes. JDBC_CLASSES, Classes. HIBERNATE_CLASSES}, properties = {
 		"db.connection.driver", "org.hsqldb.jdbcDriver", "db.connection.url",
 		"jdbc:hsqldb:mem:aname", "db.connection.username", "sa",
@@ -268,9 +268,9 @@ Tell Microserver to configure Spring to use Hibernate, by adding HIBERNATE_CLASS
 		"db.connection.ddl.auto", "create-drop" },
 entityScan = "app1.simple”)
 
-
+```
 Let’s create a simple data service class. In this case we will auto-wire in Microserver's Generic Hibernate Service, that provides a range of powerful data access methods for any entity.
-
+```java
     @Component
     public class DataService {
 
@@ -299,9 +299,9 @@ Let’s create a simple data service class. In this case we will auto-wire in Mi
 
    }
 
-
+```
 And the constructors to our Entity class.
- 
+```java 
    public Entity(String name2, String value2) {
 			this.name = name2;
 			this.value = value2;
@@ -314,11 +314,11 @@ And the constructors to our Entity class.
 			
     }
 
-
+```
 
 
 We can inject this in to our REST end point and call it from there.
-
+```java
         private final EventBus bus;
 	private final AtomicLong correlationProvider = new AtomicLong(0);
 	private final SQL dao;
@@ -346,7 +346,7 @@ We can inject this in to our REST end point and call it from there.
 	public ImmutableList<Entity> findByName(@QueryParam("name")String name) {
 		return this.dataService.findAll(name);
 	}
-
+```
 Start your application
 
 Browse to : http://localhost:8080/simple/mypath/create-entity?name=%22test%22&value=%221%22
@@ -363,7 +363,7 @@ Microserver uses Codahale metrics and Spring to capture Metrics.
 Because of Spring / Jersey / Codahale integration put Codahale metrics in Service Layer classes not on the Rest resources themselves (this is due to how Spring proxies annotated classes).
 
 Let’s annotate our DataService and track usage metrics there. Add @Timed annotation to both public methods.
-
+```java
 	@Timed
 	public void createEntity(String name, String value) {
 
@@ -376,7 +376,7 @@ Let’s annotate our DataService and track usage metrics there. Add @Timed annot
 		
 	}
 
-
+```
 1. Start your app.
 1. Start jconsole (type jconsole at the command line).
 1. Connect to your app in jconsole.
@@ -392,7 +392,7 @@ Let’s create a scheduled job that calls our REST end point (just for fun, beca
 
 Inject our DataService into it and create a new entity with the current time when the Job is triggered.
 
-
+```java
     @Component
     public class Job implements ScheduledJob<Job>{
 
@@ -412,14 +412,14 @@ Inject our DataService into it and create a new entity with the current time whe
 	}
 
    }
-
+```
 Microserver tracks all calls to  public SystemData scheduleAndLog()  on Spring beans that implement ScheduledJob. It uses the SystemData object returned to populate the Active Jobs view.
 SystemData allows us to return information about the job just run - how many records were processed, how many  errors & any interesting data points.
 
 **Step 2 :** Create a Schedular class.
 
 We’ve found it very useful to put all Scheduling work in a single class per app.  Let’s trigger our job to run every second -
-
+```java
      @Component
      public class Schedular {
 
@@ -435,7 +435,7 @@ We’ve found it very useful to put all Scheduling work in a single class per ap
 		job.scheduleAndLog();
 	}
     }
-
+```
 Let’s start our App.
 
 Browse to : http://localhost:8080/simple/mypath/findAll?name=time
@@ -456,7 +456,7 @@ Expected Response :-  (Something similar to this :-)
 If we would like to scale our Microservice to handle a massive number of simultaneous requests, we have to abandon the traditional thread-per-request model of Java web servers. Luckily, Grizzly is an NIO (Non-blocking Input Output) server, and can handle a large number of requests per thread.
 
 Let’s add an NIO End point to our App. Async / NIO end points take the form :-
-
+```java
      @GET
      @Path("/expensive")
      @Produces("text/plain")
@@ -464,13 +464,13 @@ Let’s add an NIO End point to our App. Async / NIO end points take the form :-
      	
      	     	
      }
-
+```
 Client code should perform the ‘expensive’ operation on their own thread pool, and return the Request thread back to Grizzly, so it can continue to respond to users. When the expensive operation is complete, client code should call asyncResponse.resume.
 
 Another AOL open source project is SimpleReact, which makes concurrency easier. Let’s use it to do some work on different thread pool. In this case, we will load data from the db and return it to the user.  (See https://www.youtube.com/watch?v=3aElhM9JG7I and https://medium.com/@johnmcclean/introducing-eagerfuturestream-lazyfuturestream-bab0529b833e  and https://github.com/aol/simple-react).
 
 ###Using EagerFutureStream
-
+```java
       @GET
      @Path("/expensive")
      @Produces("application/json")
@@ -484,9 +484,9 @@ Another AOL open source project is SimpleReact, which makes concurrency easier. 
 	
      	     	
      }
-
+```
 ###Using SimpleReactStream with SimpleReact builder.
-
+```java
      @GET
      @Path("/expensive")
      @Produces("application/json")
@@ -498,7 +498,7 @@ Another AOL open source project is SimpleReact, which makes concurrency easier. 
      	     	
      }
 
-
+```
 Start your application.
 Browse to : http://localhost:8080/simple/mypath/expensive
 
@@ -510,7 +510,7 @@ Getting Ready for Release
 ##Clean up properties 
 
 Create a file application.properties, add it to the classpath (or file system in directory application launched from).
-
+```java
     @Microserver(springClasses = { JDBC_CLASSES, HIBERNATE_CLASSES},  entityScan = "app1.simple")
     public class MicroserverApp {
 
@@ -521,7 +521,7 @@ Create a file application.properties, add it to the classpath (or file system in
 	}
 	
     }
-
+```
 application.properties file :-
 
 db.connection.driver=org.hsqldb.jdbcDriver
@@ -535,14 +535,14 @@ db.connection.ddl.auto=create-drop
 
 
 Add @Api annotation to the REST end point.
-  
+ ```java 
     @Api(value = "/mypath", description = "Resource to show stats for a box using sigar")
     public class MyRestEndPoint {
 
     }
-
+```
 Add @ApiOperation to each method
-
+```java
     @Rest
     @Path("/mypath")
     @Api(value = "/stats", description = "Resource to show stats for a box using sigar")
@@ -626,6 +626,6 @@ Add @ApiOperation to each method
 	
 	
    }
-
+```
 
 Browse to :- http://localhost:8080/api-docs/mypath
