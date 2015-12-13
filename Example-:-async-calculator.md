@@ -17,7 +17,7 @@ public class Calculator implements Reactive{
 	public static void main(String[] args){
 		//create an asynchronous Stream from data piped in across threads via a wait-free Queue
 		SequenceM<PTuple2<Integer,AsyncResponse>> stream = 
-                                                     Pipes.register("add", new Queue<>());
+                                             Pipes.registerForSequential("add", new Queue<>());
 		
 		//sum every group of entries of a set size in the Stream		
 		stream.batchBySize(numbersToSum)
