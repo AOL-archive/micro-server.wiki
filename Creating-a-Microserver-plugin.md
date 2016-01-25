@@ -2,7 +2,7 @@ As of v0.60 of Microserver, Microserver supports custom plugins or modules.
 
 # Creating a custom Plugin
 
-Plugins implement the com.aol.micro.server.Plugin interface. It allows 
+Plugins implement the [com.aol.micro.server.Plugin](http://static.javadoc.io/com.aol.microservices/micro-core/0.80/com/aol/micro/server/Plugin.html) interface. It allows 
 
 * jax-rs configuration to be set (resources, packages etc)
 * Spring configuration to be set (via Spring Configuration classes)
@@ -18,7 +18,7 @@ Inside services add a file with the name
 
 com.aol.micro.server.Plugin
 
-And inside this file, add the full path to your implementation of FunctionalModule (you may add multiple per jar or project).
+And inside this file, add the full path to your implementation of Plugin (you may add multiple per jar or project).
 
 ## Example Plugins
 
