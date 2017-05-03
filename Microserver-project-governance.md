@@ -7,7 +7,7 @@ The project must have clearly documented guidelines for code style.
 # Patch Requirements
 A patch SHALL NOT include non-trivial code from other projects unless the Contributor is the original author of that code.
 A patch MUST compile cleanly and pass project self-tests on at least the principle target platform.
-A patch commit message MUST consist of a single short (less than 50 characters) line stating the problem ("Problem: ...") being solved, followed by a blank line and then the proposed solution ("Solution: ...").
+A patch commit message MUST consist of a single short (less than 80 characters) line stating the problem ("Problem: ...") being solved, followed by a blank line and then the proposed solution ("Solution: ...").
 A "Correct Patch" is one that satisfies the above requirements.
 
 # Development Process
