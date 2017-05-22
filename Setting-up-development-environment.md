@@ -1,8 +1,8 @@
 # IDE
 * Eclipse
-* * Download [eclipse](https://www.eclipse.org/downloads/?)
+  * Download [eclipse](https://www.eclipse.org/downloads/?)
 * IntelliJ
-* * Download [IntelliJ](https://www.jetbrains.com/idea/download/?fromIDE=#section=mac)
+  * Download [IntelliJ](https://www.jetbrains.com/idea/download/?fromIDE=#section=mac)
 # Lombok
 * Download [lombok .jar](https://www.eclipse.org/downloads/?)
 * Eclipse
