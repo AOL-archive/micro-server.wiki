@@ -6,6 +6,6 @@
 # Lombok
 * Download [lombok .jar](https://www.eclipse.org/downloads/?)
 * Eclipse
-* * Run the jar as an app as mentioned in the lombok documentation.
+  * Run the jar as an app as mentioned in the Lombok documentation.
 * IntelliJ
-* * Install [lombok for IntelliJ](https://plugins.jetbrains.com/plugin/6317-lombok-plugin)
+  * Install [lombok for IntelliJ](https://plugins.jetbrains.com/plugin/6317-lombok-plugin)
