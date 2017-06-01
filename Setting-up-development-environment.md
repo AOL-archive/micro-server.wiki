@@ -1,7 +1,7 @@
-# IDE
-* Java 8
-  * Using [sdkman](http://sdkman.io/)
+# Java 8
+* Using [sdkman](http://sdkman.io/)
     $sdk install java
+# IDE
 * Eclipse
   * Download [eclipse](https://www.eclipse.org/downloads/?)
 * IntelliJ
