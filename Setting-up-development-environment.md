@@ -1,6 +1,6 @@
 # Java 8
 * Using [sdkman](http://sdkman.io/)
-    $sdk install java
+  `$sdk install java`
 # IDE
 * Eclipse
   * Download [eclipse](https://www.eclipse.org/downloads/?)
@@ -18,4 +18,4 @@
 * IntelliJ (Native support, don't need to do anything) 
 # Groovy 2.3.10
 * Using [sdkman](http://sdkman.io/)
-    $ sdk install groovy 2.3.10
+    `$ sdk install groovy 2.3.10`
